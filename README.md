@@ -1,3 +1,7 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
 > **Version 1.2.2 update:** fixed accented characters in the Windows log and added warnings for obvious namesakes in Wikidata suggestions. See [`LIRE_MOI_V121.md`](LIRE_MOI_V121.md).
 
 > **New in 1.2:** the scan now distinguishes migrated metadata, assertion referents, and domain concepts. Read `LIRE_MOI_V12.md` before approving Wikidata mappings.
