@@ -1,2 +1,2 @@
 """Kristalizer — local Kristal analysis and canonical build workflow."""
-__version__ = "1.2.2"
+__version__ = "1.3.1"

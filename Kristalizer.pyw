@@ -20,7 +20,7 @@ DEFAULTS={
 
 class Window:
     def __init__(self):
-        self.root=tk.Tk();self.root.title('Kristalizer 1.2.2 — external Kit');self.root.geometry('1040x710');self.root.minsize(790,580)
+        self.root=tk.Tk();self.root.title('Kristalizer 1.3.1 — external Kit');self.root.geometry('1040x710');self.root.minsize(790,580)
         conf=dict(DEFAULTS)
         conf_file=CFG if CFG.is_file() else LEGACY_CFG
         if conf_file.is_file():

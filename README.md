@@ -2,6 +2,10 @@
 > **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
 <!-- koa-multilingual-v6-20261129:end -->
 
+> **Version 1.3.1:** native EncyK reader path resolution and explicit recovery snapshot support; compressed dump access uses the existing indexed worker.
+
+> **Version 1.3.0:** adds a private, source-first Wikidata topic campaign using existing EncyK readers and Arketype metadata. See [the new workflow](docs/WIKIDATA_TOPICS_V130.md). Existing migration commands remain unchanged.
+
 > **Version 1.2.2 update:** fixed accented characters in the Windows log and added warnings for obvious namesakes in Wikidata suggestions. See [`LIRE_MOI_V121.md`](LIRE_MOI_V121.md).
 
 > **New in 1.2:** the scan now distinguishes migrated metadata, assertion referents, and domain concepts. Read `LIRE_MOI_V12.md` before approving Wikidata mappings.
@@ -46,7 +50,7 @@ To recover decisions from historical versions v1–v13, select **Importer ancien
 - You may use any number of Kristals with any names; no group of 56 or other fixed batch is required.
 - Without Skope files, Kristalizer can search names and aliases in the local EncyK index.
 - A project without complete v11 artifacts is marked **v11 migration required**: KQ/KP identities and assertions are never invented.
-- The tool **does not yet bulk-convert** Wikidata statements into **domain-level** KA/KS assertions. Detailed evidence, conversion, and semantic verification of these new facts belong to the next **v11.1 enrichment** phase.
+- The legacy scan/stage route does not create domain-level KA/KS. The separate `wikidata-topics` route (1.3.0) projects supported original Wikidata statements into provisional v11 graphs, with raw evidence and explicit deferrals. No automatic admission or legacy migration is performed.
 - Lexical matches and scores are never sufficient to create a canonical `exactMatch`.
 - **No Authoring Kit is bundled.** The minimum independently installed Kit accepted by Kristalizer is `4.0.0-draft.4` (Framework v11 pin `11.0.0-draft.4`), as supplied separately. Future Kit 4.x versions are checked for interface compatibility before builds; a future Framework pin that does not match the expected v11 family is rejected until reviewed. Compatibility is **not** a claim of complete release qualification.
 

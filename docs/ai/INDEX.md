@@ -11,6 +11,10 @@
 
 **Provenance :** `SmartDump_20261120_221507.zip` → `Kristalizer_Code_snapshot.zip` (20 novembre 2026). Cette capture ne prouve ni la présence actuelle du dossier Windows, ni un déploiement, ni une qualification.
 
+## Parcours thématique Wikidata 1.3.0
+
+Voir [WIKIDATA_TOPICS_V130.md](../WIKIDATA_TOPICS_V130.md) pour le parcours additif de construction candidate depuis des déclarations originales. Ce parcours ne remplace pas les migrations historiques et ne donne aucune autorisation de publication.
+
 ## Ordre de lecture fondé sur les sources
 
 1. [`README.md`](../../README.md) — source propriétaire présente dans le snapshot.

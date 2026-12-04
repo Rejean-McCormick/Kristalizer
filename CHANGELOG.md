@@ -1,3 +1,15 @@
+## 1.3.1 — Native EncyK reader connection
+
+- Resolve installed reader layouts and optional explicit external recovery snapshot.
+- Use the existing indexed worker for compressed dumps; preserve its report.
+- No source mutation, new index, activation or publication.
+
+## 1.3.0 — Source-first thematic Wikidata candidates
+
+- Added `wikidata-topics` with shared original-record extraction, bounded thematic routes, Arketype metadata, source evidence, v11 candidate projection and optional isolated Authoring Kit build.
+- Unrepresentable statements and their full source records remain available; no accepted crosswalk, lexical certification, publication or activation is generated.
+- Existing migration commands and original workspaces are unchanged.
+
 ## 1.2.2
 
 - Force UTF-8 in the GUI subprocess and Windows launchers, fixing mojibake in French console output.

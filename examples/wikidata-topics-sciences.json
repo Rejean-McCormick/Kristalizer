@@ -1,0 +1,939 @@
+{
+  "format": "kristalizer.wikidata-topics/1.0",
+  "note": "Proposed first wave; QIDs are existing UNESCO P3916 candidates, not approved semantic mappings. Route budgets are proposed. Arketypes are the existing unverified Manager candidates reported by Spek.",
+  "locales": [
+    "fr",
+    "en"
+  ],
+  "topics": [
+    {
+      "slug": "astronomy",
+      "title": "Kristal-Astronomy — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-01",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q333",
+        "Q37547",
+        "Q184274",
+        "Q338",
+        "Q11412"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept152",
+          "qid": "Q333",
+          "label": [
+            "Astronomy"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept3218",
+          "qid": "Q37547",
+          "label": [
+            "Astrophysics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept3234",
+          "qid": "Q184274",
+          "label": [
+            "Celestial mechanics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept3235",
+          "qid": "Q338",
+          "label": [
+            "Cosmology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept3238",
+          "qid": "Q11412",
+          "label": [
+            "Gravitation"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-30",
+        "source_sha256": "9a3a5c65e26d8aea6723627837d0c5f26fad080713e4780b1cd3e656537e4bed",
+        "mappings_sha256": "730fbe13c3085b45c1ec841226d288ed504edfbd802d8ad0e6b3b4b6b914aeb7",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "biology",
+      "title": "Kristal-Biology — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-09",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q420",
+        "Q411",
+        "Q339557",
+        "Q194294",
+        "Q1130698",
+        "Q119118860",
+        "Q30032115",
+        "Q177765",
+        "Q2728012",
+        "Q690200",
+        "Q165838"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept219",
+          "qid": "Q420",
+          "label": [
+            "Biology"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept1582",
+          "qid": "Q411",
+          "label": [
+            "Space biology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2322",
+          "qid": "Q339557",
+          "label": [
+            "Human biology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2451",
+          "qid": "Q194294",
+          "label": [
+            "Bioethics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2623",
+          "qid": "Q1130698",
+          "label": [
+            "Hydrobiology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4018",
+          "qid": "Q119118860",
+          "label": [
+            "Biological effects"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4024",
+          "qid": "Q30032115",
+          "label": [
+            "Biological research"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4040",
+          "qid": "Q177765",
+          "label": [
+            "Biometrics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4041",
+          "qid": "Q2728012",
+          "label": [
+            "Neurobiology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4042",
+          "qid": "Q690200",
+          "label": [
+            "Radiobiology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2631",
+          "qid": "Q165838",
+          "label": [
+            "Limnology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-70",
+        "source_sha256": "025426d7a1bb495558c3f9738a92d2ea74b203fedf7121b125e488d42f937035",
+        "mappings_sha256": "b2493d40a3f26d46ee830f7fa125723b1170f429136e722cdb26c14204aff8c0",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "botany",
+      "title": "Kristal-Botany — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-17",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q441",
+        "Q7201518",
+        "Q771220",
+        "Q841408",
+        "Q2662845",
+        "Q8328350",
+        "Q185973",
+        "Q1138178",
+        "Q187997",
+        "Q167980",
+        "Q131449",
+        "Q2940611",
+        "Q756",
+        "Q186101",
+        "Q10884",
+        "Q764",
+        "Q188840",
+        "Q237169"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept230",
+          "qid": "Q441",
+          "label": [
+            "Botany"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept1766",
+          "qid": "Q7201518",
+          "label": [
+            "Plant genetics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept3991",
+          "qid": "Q771220",
+          "label": [
+            "Phytogeography"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4259",
+          "qid": "Q841408",
+          "label": [
+            "Ethnobotany"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4260",
+          "qid": "Q2662845",
+          "label": [
+            "Plant diseases"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4261",
+          "qid": "Q8328350",
+          "label": [
+            "Plant nutrition"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4262",
+          "qid": "Q185973",
+          "label": [
+            "Plant physiology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4263",
+          "qid": "Q1138178",
+          "label": [
+            "Plant taxonomy"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4264",
+          "qid": "Q187997",
+          "label": [
+            "Vegetation"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept15229",
+          "qid": "Q167980",
+          "label": [
+            "Plant transpiration"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4251",
+          "qid": "Q131449",
+          "label": [
+            "Flora"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4700",
+          "qid": "Q2940611",
+          "label": [
+            "Vegetation maps"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept10957",
+          "qid": "Q756",
+          "label": [
+            "Plants"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2630",
+          "qid": "Q186101",
+          "label": [
+            "Aquatic plants"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2672",
+          "qid": "Q10884",
+          "label": [
+            "Trees"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept4936",
+          "qid": "Q764",
+          "label": [
+            "Fungi"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept8551",
+          "qid": "Q188840",
+          "label": [
+            "Medicinal plants"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept2016",
+          "qid": "Q237169",
+          "label": [
+            "Marine algae"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-75",
+        "source_sha256": "1e71e9e970f0f715a154d02af4b9af5b85bbe74a86af731fc44f0f4398fdf263",
+        "mappings_sha256": "3207bb59b7377409de35f4383563768e0015061be28696da96e38bdb031feabc",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "chemistry",
+      "title": "Kristal-Chemistry — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-09",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q2329",
+        "Q11351",
+        "Q11165"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept143",
+          "qid": "Q2329",
+          "label": [
+            "Chemistry"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept1725",
+          "qid": "Q11351",
+          "label": [
+            "Organic chemistry"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept5037",
+          "qid": "Q11165",
+          "label": [
+            "Inorganic chemistry"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-25",
+        "source_sha256": "8b0d25ad037d05a21931b994ebe9b1b626c8cad6a199b9cce3bf684937fc93e3",
+        "mappings_sha256": "b6d54ad17eee6c015d0d478d9f3b8c36a074fd595b596242aa45ee2d94c79da8",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "physics",
+      "title": "Kristal-Physics — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-09",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q413"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept132",
+          "qid": "Q413",
+          "label": [
+            "Physics"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-20",
+        "source_sha256": "727d5550c7bd4bef04c7ae351d794959dd62d4839d274d106d6ca5756ef057d2",
+        "mappings_sha256": "6e7b01a1369a3a9f59c21e1afd471b43a0474f120e8842fbc22fe2f5f37e1619",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "geology",
+      "title": "Kristal-Geology — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-11",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q1069",
+        "Q15316",
+        "Q119712259"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept159",
+          "qid": "Q1069",
+          "label": [
+            "Geology"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept6494",
+          "qid": "Q15316",
+          "label": [
+            "Earth's crust"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept7432",
+          "qid": "Q119712259",
+          "label": [
+            "Geological data"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-35",
+        "source_sha256": "d13bca136e700996d34741c084e95890e0569758e0110f451a25ed4002672a65",
+        "mappings_sha256": "ded0514c51543b3b7c042b7f76254f6fa5bc13fed323c8899f154f3ba11a930f",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "ecology",
+      "title": "Kristal-Ecology — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-09",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q7150",
+        "Q119123182"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept3964",
+          "qid": "Q7150",
+          "label": [
+            "Ecology"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept8708",
+          "qid": "Q119123182",
+          "label": [
+            "Ecological research"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt2-55",
+        "source_sha256": "3de4766b141fe02025a8a284dc7aaea4e331677e9b6a13c2630dbac7cab6ca7f",
+        "mappings_sha256": "4caff6d024ff45a495b8f96b1d552e4bf52f7f3bf62b005710d7c5feaab93441",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    },
+    {
+      "slug": "agriculture",
+      "title": "Kristal-Agriculture — Wikidata candidate",
+      "source_strategy": "wikidata",
+      "archetype_id": "ARK-09",
+      "archetype_selection_status": "DECLARED_UNVERIFIED",
+      "seeds": [
+        "Q11451",
+        "Q4694222",
+        "Q397334",
+        "Q12159342",
+        "Q115160926",
+        "Q116547017"
+      ],
+      "seed_evidence": [
+        {
+          "concept": "concept598",
+          "qid": "Q11451",
+          "label": [
+            "Agriculture"
+          ],
+          "route": "P3916 existing candidate; thematic root"
+        },
+        {
+          "concept": "concept1717",
+          "qid": "Q4694222",
+          "label": [
+            "Agricultural biology"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept1721",
+          "qid": "Q397334",
+          "label": [
+            "Agricultural chemistry"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept1753",
+          "qid": "Q12159342",
+          "label": [
+            "Agricultural engineering"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept1818",
+          "qid": "Q115160926",
+          "label": [
+            "Agricultural research"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        },
+        {
+          "concept": "concept1718",
+          "qid": "Q116547017",
+          "label": [
+            "Agricultural genetics"
+          ],
+          "route": "P3916 existing candidate; UNESCO narrower"
+        }
+      ],
+      "source_evidence": {
+        "unesco_branch": "unesco-mt6-35",
+        "source_sha256": "e985f7be8654d1bf2eb874af433e6b5a786a420a1de62b06debf137868157539",
+        "mappings_sha256": "9a20e86c7b9fe13b37dd384ba20893a198d92efcd5e35e7421258a00e44d63fc",
+        "spek_proposals_sha256": "6871586ad0edc6530132f5d73d192aa47817b9201a3416baedf3c0246505894c"
+      },
+      "routes": [
+        {
+          "property": "P279",
+          "direction": "in",
+          "depth": 2,
+          "per_anchor": 40
+        },
+        {
+          "property": "P361",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        },
+        {
+          "property": "P921",
+          "direction": "in",
+          "depth": 1,
+          "per_anchor": 25
+        }
+      ],
+      "max_entities": 600,
+      "properties": [
+        "P31",
+        "P279",
+        "P361",
+        "P527",
+        "P1269",
+        "P921",
+        "P1889",
+        "P460",
+        "P2579",
+        "P737",
+        "P101",
+        "P155",
+        "P156",
+        "P828",
+        "P1542",
+        "P366",
+        "P2283",
+        "P186",
+        "P105",
+        "P171",
+        "P225"
+      ]
+    }
+  ]
+}
