@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kristalizer"
-version = "1.3.1"
+version = "1.3.2"
 description = "Kristal analysis, Wikidata reconciliation, canonical staging, build and activation"
 requires-python = ">=3.10"
 dependencies = []

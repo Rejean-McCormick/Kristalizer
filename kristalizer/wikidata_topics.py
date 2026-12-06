@@ -6,6 +6,9 @@ is retained in the source package, not weakened into a different fact.
 """
 from __future__ import annotations
 import hashlib
+from datetime import date, datetime
+from decimal import Decimal, InvalidOperation
+import importlib
 import json
 import re
 import sys
@@ -137,6 +140,30 @@ def object_value(snak):
         return {'kind':'literal','datatype':'string','value':v['text'],'language':v['language']}
     if typ in ('string','external-id','url') and dtyp=='string' and isinstance(v,str):
         return {'kind':'literal','datatype':'uri' if typ=='url' else 'string','value':v}
+    # Only lossless projections supported by the pinned draft.4 scalar types.
+    if typ=='time' and dtyp=='time' and isinstance(v,dict):
+        if (v.get('calendarmodel')=='http://www.wikidata.org/entity/Q1985727' and
+            all(type(v.get(k)) is int and v[k]==0 for k in ('before','after','timezone')) and
+            type(v.get('precision')) is int and v['precision'] in (11,14)):
+            m=re.fullmatch(r'\+(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)',str(v.get('time','')))
+            if m:
+                t=m[1]
+                try:
+                    if v['precision']==11 and t.endswith('T00:00:00Z'):
+                        return {'kind':'literal','datatype':'date','value':date.fromisoformat(t[:10]).isoformat()}
+                    if v['precision']==14:
+                        datetime.fromisoformat(t[:-1]+'+00:00')
+                        return {'kind':'literal','datatype':'dateTime','value':t}
+                except ValueError:pass
+    if typ=='quantity' and dtyp=='quantity' and isinstance(v,dict) and v.get('unit')=='1':
+        # Integers only, with explicit equal bounds (no implied exactitude).
+        try:
+            vals=[v[k] for k in ('amount','lowerBound','upperBound')]
+            if not all(isinstance(x,str) and re.fullmatch(r'[+-]?\d+(?:\.\d+)?',x) for x in vals):raise InvalidOperation
+            a,lo,hi=map(Decimal,vals)
+            if a.is_finite() and a==lo==hi and a==a.to_integral_value() and abs(a)<=2**53-1:
+                return {'kind':'literal','datatype':'integer','value':int(a)}
+        except (KeyError,TypeError,ValueError,InvalidOperation):pass
     # Time precision/calendar, quantities/units/bounds, coordinates, other
     # entity kinds, special values cannot be flattened safely in draft.4.
     raise Deferred('unsupported_datatype:'+str(typ))
@@ -216,7 +243,7 @@ def project(topic, records, snapshot, out, locales, ark, ark_entry):
     return report
 
 
-def build_private(topicdir, kit, ark_entry, title):
+def build_private(topicdir, kit, ark_entry, title, evidence_subdir="wikidata", evidence_names=None, workspace_slug=None):
     """Use only the native Kit on a fresh, isolated workspace; no publish/activate."""
     workspace=topicdir/'PRIVATE_BUILD'; script=kit['script']; root=Path(kit['root'])
     def run(cmd,*args):
@@ -224,38 +251,51 @@ def build_private(topicdir, kit, ark_entry, title):
             if file_sha(path)!=kit['fingerprints_sha256'][name]:raise ValueError('Kit changed during build')
         return kit_command(script,workspace,cmd,*args)
     log=[]
-    log.append(run('init','--slug',topicdir.name,'--title',title,'--profile',ark_entry['kit_profile']))
-    evidence=workspace/'sources/wikidata';evidence.mkdir()
-    for name in ('source-entities.jsonl','statement-proofs.json','deferred-statements.json','lexical-observations.json','wikidata-requests.json','arketype.json'):
-        shutil.copy2(topicdir/name,evidence/name)
+    slug=workspace_slug or topicdir.name
+    log.append(run('init','--slug',slug,'--title',title,'--profile',ark_entry['kit_profile']))
+    evidence=workspace/'sources'/evidence_subdir;evidence.mkdir(parents=True)
+    if evidence_names is None:evidence_names=('source-entities.jsonl','statement-proofs.json','deferred-statements.json','lexical-observations.json','wikidata-requests.json','arketype.json')
+    for name in evidence_names:
+        src=goodpath(topicdir,name);dst=goodpath(evidence,name)
+        if src.is_dir():shutil.copytree(src,dst)
+        else:dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     shutil.copy2(topicdir/'source-catalog.json',workspace/'sources/source-catalog.json')
     dump(workspace/'PRIVATE_CANDIDATE.json',{'publication_authorized':False,'canonical_admission':False,'note':'Isolated technical build; not an authorized Kristal source.'})
-    prefix='canon/domain/v11/wikidata-candidate/'
+    prefix='canon/domain/v11/'+evidence_subdir+'-candidate/'
     paths={}
     for key,contract in [('registry','identity-registry'),('graph','semantic-graph'),('crosswalk','external-crosswalk'),('catalog','dictionary-catalog')]:
         rel=prefix+key+'.json';dst=workspace/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(topicdir/(key+'.json'),dst);paths[key]=rel
-        log.append(run('register-artifact','--file',rel,'--artifact-id','urn:kristal:wikidata-candidate:'+topicdir.name+':'+key,'--contract-id','kristal.v11.'+contract,'--contract-version','11.0'))
+        log.append(run('register-artifact','--file',rel,'--artifact-id','urn:kristal:'+evidence_subdir+'-candidate:'+slug+':'+key,'--contract-id','kristal.v11.'+contract,'--contract-version','11.0'))
     log.append(run('enable-v11',*[v for k,p in paths.items() for v in ('--'+k,p)]))
     for cmd in ('check-v11','check','build-v9'):log.append(run(cmd))
     dump(topicdir/'private-build-report.json',{'status':'BUILT_PRIVATE','publication_authorized':False,'activated':False,'kit':kit,'log':log})
 
 
-def campaign(plan_path, output, encyk, arketype, source, index=None, kit=None, framework=None, build=False, recovery=None):
+def campaign(plan_path, output, encyk, arketype, source, index=None, kit=None, framework=None, build=False, recovery=None, skope=None):
     plan,arks,ark=read_plan(plan_path,arketype)
     out=Path(output).resolve()
     # Only a new directory. Refuse existing source/repo roots and nested outputs.
-    forbidden=[Path(encyk).resolve(),Path(arketype).resolve(),Path(plan_path).resolve().parent,Path(source).resolve()]
+    forbidden=[Path(arketype).resolve(),Path(source).resolve()]
+    if encyk:forbidden.append(Path(encyk).resolve())
+    if skope:forbidden.append(Path(skope).resolve())
     if recovery:forbidden.append(Path(recovery).resolve())
     if index:forbidden.append(Path(index).resolve().parent)
     if kit:forbidden.append(Path(kit).resolve())
     if framework:forbidden.append(Path(framework).resolve())
     # Plan may be stored next to a new run output. Only prevent writes inside
     # an actual source directory or checkout, not all siblings of the plan.
-    del forbidden[2]
     if any(out==p or out.is_relative_to(p) or p.is_relative_to(out) for p in forbidden):raise ValueError('Output overlaps source or dependency')
     if any((p/'kristal.workspace.json').is_file() for p in [out,*out.parents]):raise ValueError('Output inside a Kristal workspace')
     if out.exists():raise ValueError('Use a new campaign output directory')
-    reader,graph_type=native_readers(encyk,recovery) if recovery else native_readers(encyk)
+    if skope:
+        sr=Path(skope).resolve(strict=True)
+        sys.path.insert(0,str(sr))
+        m=importlib.import_module('skope.source_access')
+        if Path(m.__file__).resolve()!=sr/'skope/source_access.py':raise ValueError('Unexpected Skope source adapter')
+        reader,graph_type=m.WikidataReader(),m.WikidataGraph
+    else:
+        if not encyk:raise ValueError('Explicit Skope or legacy EncyK reader required')
+        reader,graph_type=native_readers(encyk,recovery) if recovery else native_readers(encyk)
     kit_meta=resolve_kit(kit,framework=framework) if build else None
     if build and not framework:raise ValueError('Private build requires exact external Framework path')
     out.mkdir(parents=True);dump(out/'plan.json',plan)

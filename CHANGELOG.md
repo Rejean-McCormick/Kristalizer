@@ -1,3 +1,10 @@
+## 1.3.2 — Skope source access and documentary production
+
+- Optional native Skope reader; existing EncyK reader route preserved.
+- Exact Gregorian day/second and explicitly exact unitless integer projections; unrepresentable contexts still deferred.
+- Private documentary candidate build with exact cited text and explicit scoped Q/P proposals.
+- No contract pin, canonical admission, activation or publication change.
+
 ## 1.3.1 — Native EncyK reader connection
 
 - Resolve installed reader layouts and optional explicit external recovery snapshot.

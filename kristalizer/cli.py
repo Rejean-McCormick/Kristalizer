@@ -35,7 +35,7 @@ def main():
     p=sub.add_parser('kit-status',help='Validate and show the single external Authoring Kit reference');p.add_argument('--kit',default=None);p.add_argument('--framework',default=None,help='Optional exact local Framework draft.4 checkout for 13 SHA-256 source checks')
     p=sub.add_parser('wikidata-topics',help='Acquérir et construire des candidats thématiques Wikidata privés')
     p.add_argument('--plan',required=True);p.add_argument('--output',required=True)
-    p.add_argument('--encyk',required=True);p.add_argument('--arketype',required=True)
+    p.add_argument('--encyk',default=None);p.add_argument('--skope',default=None,help='Use Skope native indexed source access');p.add_argument('--arketype',required=True)
     p.add_argument('--encyk-recovery',default=None,help='Explicit read-only native EncyK snapshot, only if no installed reader pair is found')
     p.add_argument('--entities',required=True,help='Skope snapshot, JSONL(.gz) or indexed dump')
     p.add_argument('--index',default=None);p.add_argument('--kit',default=None);p.add_argument('--framework',default=None)
@@ -65,7 +65,7 @@ def main():
             print(json.dumps(resolve_kit(args.kit,framework=args.framework),ensure_ascii=False,indent=2))
         elif args.action=='wikidata-topics':
             from kristalizer.wikidata_topics import campaign
-            obj=campaign(args.plan,args.output,args.encyk,args.arketype,args.entities,args.index,args.kit,args.framework,args.build_private,args.encyk_recovery)
+            obj=campaign(args.plan,args.output,args.encyk,args.arketype,args.entities,args.index,args.kit,args.framework,args.build_private,args.encyk_recovery,args.skope)
             print(json.dumps({'selected':obj['selected_unique_qids'],'retrieved':obj['retrieved_unique_qids'],'topics':len(obj['topics']),'report':str(Path(args.output)/'CAMPAIGN_REPORT.json')},ensure_ascii=False))
             if obj['missing_qids'] or any(t.get('build_status')=='FAILED' or t['status']=='NO_SOURCE_ENTITIES' for t in obj['topics']):return 2
         elif args.action=='status':
