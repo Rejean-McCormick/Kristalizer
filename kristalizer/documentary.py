@@ -3,8 +3,58 @@ v11 candidate. Not a fact checker; no label-derived identities or admission.
 The producer supplies exact source text and attested external identifiers.
 """
 from pathlib import Path
-import re, shutil
+import re, shutil, math
+from datetime import date
 from .wikidata_topics import Q,P,SLUG,sha,file_sha,minted,dump,load,goodpath,build_private,resolve_kit
+
+# Only lossless representations supported by the installed v11 graph contract.
+# Reduced precision and ambiguous temporal semantics stay in reserve.
+def _day(value):
+    if not isinstance(value,str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',value):
+        raise ValueError('Date requires exact day precision; not expanded')
+    return date.fromisoformat(value).isoformat()
+
+
+def _object(o,scope,language):
+    if not isinstance(o,dict) or set(o)!={'type','value'}:
+        raise ValueError('Complex value requires explicit projection; not discarded')
+    v=o['value'];kind=o['type']
+    if kind=='entity' and isinstance(v,str) and v in scope and Q.fullmatch(v):return {'kind':'entity','id':'K'+v}
+    if kind=='text' and isinstance(v,str) and v.strip():return {'kind':'literal','datatype':'string','value':v,'language':language}
+    if kind=='boolean' and type(v) is bool:return {'kind':'literal','datatype':'boolean','value':v}
+    if kind=='date':return {'kind':'literal','datatype':'date','value':_day(v)}
+    if kind in ('number','integer') and type(v) is int:return {'kind':'literal','datatype':'integer','value':v}
+    if kind=='number' and type(v) is float and math.isfinite(v):return {'kind':'literal','datatype':'number','value':v}
+    raise ValueError('Unrepresentable or unscoped documentary value')
+
+
+def _qualifiers(context,scope,allowed_properties,language,predicate):
+    if not isinstance(context,dict):raise ValueError('Invalid context')
+    if not context:return []
+    rows=[]
+    if set(context)=={'time'}:
+        # Only membership and held-position periods were established by the
+        # audit; other temporal semantics need explicit typed qualifiers.
+        if predicate not in {'P39','P463'}:raise ValueError('Temporal relation requires explicit qualifiers')
+        t=context['time']
+        if (not isinstance(t,dict) or set(t)!={'calendar','end','original','precision','start','uncertainty'}
+            or t['calendar']!='gregorian' or t['precision']!='day' or t['uncertainty']!='exact'
+            or not isinstance(t['original'],str) or not t['original'].strip() or not t['end']):
+            raise ValueError('Temporal qualification not losslessly representable; kept')
+        start,end=_day(t['start']),_day(t['end'])
+        if start>=end:raise ValueError('Ambiguous or reversed interval; kept')
+        rows=[{'predicate':'P580','object':{'type':'date','value':start}},{'predicate':'P582','object':{'type':'date','value':end}}]
+    elif set(context)=={'qualifiers'} and isinstance(context['qualifiers'],list) and context['qualifiers']:
+        rows=context['qualifiers']
+    else:raise ValueError('Context requires explicit projection; not discarded')
+    result=[]
+    for row in rows:
+        if not isinstance(row,dict) or set(row)!={'predicate','object'}:raise ValueError('Invalid explicit qualifier')
+        pid=row['predicate']
+        if not isinstance(pid,str) or not P.fullmatch(pid) or pid not in allowed_properties:raise ValueError('Qualifier property outside attested scope')
+        result.append({'predicate':'K'+pid,'object':_object(row['object'],scope,language)})
+    return result
+
 
 def project(out,slug,title,documents,facts,allowed_properties,arketype,kit,framework,locales=('fr','en')):
     out=Path(out).resolve();ark=Path(arketype).resolve()
@@ -22,22 +72,23 @@ def project(out,slug,title,documents,facts,allowed_properties,arketype,kit,frame
         try:
             d=documents[f['source_id']];q=f['subject_id'];pid=f['predicate'];o=f['object'];quote=f['quote'];offset=f['start_offset']
             if q not in d['qids'] or not Q.fullmatch(q) or not P.fullmatch(pid) or pid not in allowed_properties:raise ValueError('Identity/property outside attested scope')
-            if f.get('context') or set(o)-{'type','value'}:raise ValueError('Context or complex value requires explicit projection; not discarded')
             if not isinstance(f.get('statement'),str) or not f['statement'].strip():raise ValueError('Missing proposition text')
             body=Path(d['path']).read_bytes().decode('utf8')
             if not isinstance(quote,str) or not 5<=len(quote)<=500 or type(offset) is not int or offset<0 or body[offset:offset+len(quote)]!=quote:raise ValueError('Exact quote/offset mismatch')
-            v=o['value'];kind=o['type']
-            if kind=='entity' and isinstance(v,str) and v in d['qids'] and Q.fullmatch(v):obj={'kind':'entity','id':'K'+v}
-            elif kind=='text' and isinstance(v,str) and v.strip():obj={'kind':'literal','datatype':'string','value':v,'language':d['language']}
-            elif kind=='boolean' and type(v) is bool:obj={'kind':'literal','datatype':'boolean','value':v}
-            else:raise ValueError('Unrepresentable or unscoped documentary value')
+            obj=_object(o,d['qids'],d['language'])
+            quals=_qualifiers(f.get('context',{}),d['qids'],allowed_properties,d['language'],pid)
         except (KeyError,TypeError,ValueError) as e:
             deferred.append({'ordinal':i,'reason':str(e),'proposal':f});continue
         # Distinct candidate assertions by semantic content AND full proposition text.
-        ka=minted('KA',[ns,q,pid,obj,f['statement']]);ks=minted('KS',[ns,d['sha256'],f['source_id'],offset,quote]);identity(ka,'assertion');identity(ks,'source');sources.add(ks)
+        ka=minted('KA',[ns,q,pid,obj,f['statement']]+([quals] if quals else []));ks=minted('KS',[ns,d['sha256'],f['source_id'],offset,quote]);identity(ka,'assertion');identity(ks,'source');sources.add(ks)
         entities.add('K'+q);props.add('K'+pid);identity('K'+q,'entity');identity('K'+pid,'property')
         if obj['kind']=='entity':entities.add(obj['id']);identity(obj['id'],'entity')
+        for qual in quals:
+            qp=qual['predicate'];props.add(qp);identity(qp,'property')
+            qo=qual['object']
+            if qo['kind']=='entity':entities.add(qo['id']);identity(qo['id'],'entity')
         a=assertions.setdefault(ka,{'id':ka,'subject':'K'+q,'predicate':'K'+pid,'object':obj,'sources':[]})
+        if quals:a['qualifiers']=quals
         if ks not in a['sources']:a['sources'].append(ks)
         proofs.append({'KA':ka,'KS':ks,'source_id':f['source_id'],'document_sha256':d['sha256'],'source_url':d['url'],'file':'documents/'+d['sha256']+'.txt','offset':offset,'quote':quote,'proposal':f,'entailment':'NOT_INDEPENDENTLY_QUALIFIED'})
     if not assertions:raise ValueError('No representable documentary candidate; preserve return for review')
