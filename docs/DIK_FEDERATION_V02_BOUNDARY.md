@@ -1,3 +1,7 @@
+<!-- koa-sentient-linguistic-20261221:begin -->
+> **Cap linguistique — 21 décembre 2026 (cible candidate).** Préparer et qualifier les rapprochements/propositions de connaissance dans un staging; autorité canonique Kit/Framework et propriétaire. Consulter [l’intégration et l’état réel](SENTIENT_LINGUISTIC_INTEGRATION.md) et [les routes de navigation IA](ai/SENTIENT_LINGUISTIC_NAVIGATION.md) avant toute nouvelle intervention sur ce sujet.
+<!-- koa-sentient-linguistic-20261221:end -->
+
 # Kristalizer — candidate identity links stay in staging
 
 **Read-only interoperation boundary, 24 November 2026.** Kristalizer may
