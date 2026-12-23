@@ -107,9 +107,38 @@ class EncyIndex:
                   'description':r['description_fr'] or r['description_en'] or ''} for r in rows[:max_results] ]
 
 
-def v11_assets(project):
+def v11_assets(project, *, registered_paths=None):
     p=project/'.kristal/v11/authoring.json'
-    if p.is_file():
+    active_profile=p.is_file()
+    if registered_paths is not None:
+        # Explicit committed quartet, not implicit discovery or authoring activation.
+        contracts={'graph':'kristal.v11.semantic-graph',
+                   'registry':'kristal.v11.identity-registry',
+                   'crosswalk':'kristal.v11.external-crosswalk',
+                   'catalog':'kristal.v11.dictionary-catalog'}
+        types={'graph':'kristal_semantic_graph','registry':'kristal_identity_registry',
+               'crosswalk':'kristal_external_crosswalk','catalog':'kristal_dictionary_catalog'}
+        if not isinstance(registered_paths,dict) or set(registered_paths)!=set(contracts):
+            raise ValueError('Quartet v11 explicite incomplet.')
+        rows=load(goodpath(project,'canon/state.index.json'))['canonical_artifacts']
+        files={}
+        for key,contract in contracts.items():
+            rel=registered_paths[key]
+            verified=[r for r in rows if r.get('path')==rel]
+            if len(verified)!=1 or (verified[0].get('logical_contract') or {}).get('id')!=contract:
+                raise ValueError('Artefact v11 non enregistré: '+key)
+            path=goodpath(project,rel)
+            obj=load(path)
+            if obj.get('schema_version')!='11.0' or obj.get('artifact_type')!=types[key]:
+                raise ValueError('Contrat v11 incompatible: '+key)
+            files[key]=path
+        if len(set(files.values()))!=len(contracts):
+            raise ValueError('Artefacts v11 non distincts.')
+        active_profile=False
+        if p.is_file():
+            profile=load(p)
+            active_profile=all(profile.get(k)==registered_paths[k] for k in contracts)
+    elif p.is_file():
         profile=load(p)
         files={key:goodpath(project,profile[key]) for key in ('registry','graph','crosswalk','catalog')}
     else:
@@ -130,7 +159,7 @@ def v11_assets(project):
     if objs['graph']['namespace_id']!=ns or objs['catalog']['namespace_id']!=ns:
         raise ValueError(f'Namespaces v11 incohérents dans {project.name}')
     return {'files':files, 'objects':objs, 'namespace':ns,
-            'active_profile':p.is_file(), 'ids':{x['id']:x['kind'] for x in objs['registry']['identities']}}
+            'active_profile':active_profile, 'ids':{x['id']:x['kind'] for x in objs['registry']['identities']}}
 
 
 def legacy_v11_preflight(project):
@@ -323,18 +352,22 @@ def topics_from_sources(project, db, max_results):
     return topics,suggestions,catalog_count
 
 
-def audit_project(project,db,max_lookups=8):
-    assets=v11_assets(project)
+def audit_project(project,db,max_lookups=8,*,registered_paths=None,include_topics=True,semantic_ids=None):
+    assets=v11_assets(project,registered_paths=registered_paths)
     if assets is None:
         return {'project':project.name,'state':'MIGRATION_V11_REQUISE','candidates':[], 'count':0,
                 'excluded':[], 'roles':{},'topics':[],'topic_suggestions':[], 'source_catalog_files':0,
                 'detail':'Aucun ensemble registre/graphe/crosswalk/catalog v11 complet; aucune identité fabriquée.'}
     ids=assets['ids'];ns=assets['namespace']
+    targets=None if semantic_ids is None else set(semantic_ids)
+    if targets is not None and (not targets or any(ids.get(x) not in ('entity','property') for x in targets)):
+        raise ValueError('Identités cibles non enregistrées.')
     labels,_=labels_from_catalog(project,assets)
     roles=identity_roles(project,assets)
     skope_names=skope_candidate_labels(project)
     found={};excluded={}
     def candidate(local_id,ext,origin):
+        if targets is not None and local_id not in targets:return
         if not ID_RE.fullmatch(local_id) or not WD_RE.fullmatch(ext) or local_id[1]!=ext[0]:return
         if ids.get(local_id)!= ('entity' if local_id.startswith('KQ') else 'property'):return
         k=(local_id,ext)
@@ -347,10 +380,11 @@ def audit_project(project,db,max_lookups=8):
     for local,external in skope_rows(project):candidate(local,external,'skope')
     for m in assets['objects']['crosswalk'].get('mappings',[]):
         lr=m.get('local_ref',{});er=m.get('external_ref',{})
-        if er.get('system')=='wikidata':candidate(lr.get('id',''),er.get('id',''),'crosswalk_'+m.get('status','candidate'))
+        if lr.get('namespace_id')==ns and er.get('system')=='wikidata':candidate(lr.get('id',''),er.get('id',''),'crosswalk_'+m.get('status','candidate'))
     searched=0
     if db.names:
         for local,kind in ids.items():
+            if targets is not None and local not in targets:continue
             if kind not in ('entity','property') or not labels.get(local):continue
             if roles.get(local) in ('METADONNEE_CATEGORIELLE','REFERENT_ASSERTION','REFERENCE_SOURCE','PROPRIETE_STRUCTURELLE_INTERNE'):
                 continue
@@ -374,7 +408,7 @@ def audit_project(project,db,max_lookups=8):
                      'origin':'+'.join(sorted(origins)),'name_relation':status,'risk':risk,
                      'evidence':'SOURCE_SKOPE' if 'skope' in origins else 'AUCUNE_PREUVE_KS_VALIDEE',
                      'decision_hint':'review'})
-    topics,suggestions,catalog_count=topics_from_sources(project,db,max_lookups)
+    topics,suggestions,catalog_count=topics_from_sources(project,db,max_lookups) if include_topics else ([],[],0)
     return {'project':project.name,'state':'V11_ACTIF' if assets['active_profile'] else 'V11_NON_ACTIVE',
             'candidates':rows,'excluded':list(excluded.values()),'count':len(rows),
             'topics':topics,'topic_suggestions':suggestions,'source_catalog_files':catalog_count,
