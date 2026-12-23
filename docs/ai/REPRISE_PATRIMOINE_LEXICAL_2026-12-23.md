@@ -1,0 +1,9 @@
+# Kristalizer — réutilisation des candidats et épreuves lexicales (23 décembre 2026)
+
+**Navigation obligatoire.** Depuis C0 (kOA-Digital-Ecosystem/docs/inventory/repositories.json), résoudre le checkout diK et lire docs/ai/RESSOURCES_LEXICALES_LOCALISATION_ET_USAGE.md, son registre JSON daté et docs/PROPOSITION_COMPLEMENT_INDEX_INVERSE_V6.md. Leur emplacement local, leurs API et leurs limites ne sont pas une invitation à ouvrir une nouvelle base. Les guides propres à ce dépôt et les contrats/pins propriétaires gardent leur priorité. Toute consultation reste bornée, en lecture seule; séparer observations, alternatives, décisions et droits. L'état du 23/12 est distinct des rapports historiques.
+
+Le patrimoine diK V6/R4–R7/V5 et Skope/EncyK existe; Kristalizer n'est pas son réplicateur ni un autre dictionnaire. La proposition lexicale peut alimenter une recherche de contexte, puis une proposition de rapprochement sous scope explicite. Un résultat R4/Lexemes/Cygnet n'est pas une équivalence, et une arête Compact n'est pas un statement complet. R7.1 contient des décisions privées, pas de droits de publication; conserver les portées.
+
+Pour l'écriture de connaissances nouvelles : vérifier source précise, révision/empreinte, offsets, assertions, relations, rôles/qualificateurs, provenance et doublons; contrôles Kit/Framework et crosswalk exact accepté. Autorisation groupée du propriétaire avant admission/allocations et build natif privé. Ne pas fabriquer KQ/KP/KA/KS en préfixant Q/P, ne pas passer outre registre/catégorie. Les propositions non résolues restent en staging ; aucune écriture canonique automatique depuis une recherche inverse.
+
+Complément candidat : relier la future interface fédérée de lecture aux procédures natives de rapprochement et admission, après qualification SenTient/diK/Skope. Les données existantes ne sont pas à reconstruire, et ce document n'autorise ni nouveau runtime ni Git push.

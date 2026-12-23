@@ -1,3 +1,7 @@
+<!-- koa-lexical-patrimony-20261223:begin -->
+> **Actualisation linguistique — 23 décembre 2026.** Consommer les observations candidates et preuves autorisées, sans promotion automatique ni nouvelle copie du dictionnaire. Lire [le guide du patrimoine lexical et des compléments](docs/ai/REPRISE_PATRIMOINE_LEXICAL_2026-12-23.md) avant ce chantier. Les contrats propriétaires, verrous, pins et décisions explicites restent prioritaires. Aucun build, test terrain, admission, activation ou publication n’est déclenché par cette note.
+<!-- koa-lexical-patrimony-20261223:end -->
+
 <!-- koa-sentient-linguistic-20261221:begin -->
 > **Cap linguistique — 21 décembre 2026 (cible candidate).** Préparer et qualifier les rapprochements/propositions de connaissance dans un staging; autorité canonique Kit/Framework et propriétaire. Consulter [l’intégration et l’état réel](docs/SENTIENT_LINGUISTIC_INTEGRATION.md) et [les routes de navigation IA](docs/ai/SENTIENT_LINGUISTIC_NAVIGATION.md) avant toute nouvelle intervention sur ce sujet. Les règles propriétaires ci-dessous gardent toute leur autorité.
 <!-- koa-sentient-linguistic-20261221:end -->
